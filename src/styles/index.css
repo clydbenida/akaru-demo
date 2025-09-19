@@ -1,0 +1,83 @@
+.sticky-container {
+  top: 0;
+  position: sticky;
+  display: flex;
+  overflow-x: visible;
+  overflow-y: visible;
+}
+
+.hero-content {
+  width: 50vw;
+  padding: 2rem;
+  height: 100vh;
+  border: 1px solid red;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: hsl(30 5% 95% / 1);
+}
+
+.hero-content > nav > ul, .hero-content > footer > ul {
+  display: flex;
+  gap: 12rem;
+  justify-content: center;
+  padding-block: 2rem;
+}
+
+.hero-logo-container {
+  margin: 0 auto;
+  width: 40vw;
+}
+
+.hero-logo-container > p {
+  text-align: center;
+}
+
+.hero-logo {
+  font-size: 25rem;
+  line-height: 70%;
+}
+
+.featured-projects {
+  display: flex;
+}
+
+.featured-projects img {
+  aspect-ratio: 16 / 9;
+}
+
+.featured-projects > .project-1 {
+  background-color: hsl(150 40% 60% / 1);
+  width: 25vw;
+}
+
+.project-1 .project-img {
+  width: 100%;
+  height: 4rem;
+  background-image: url('/pexels-eva-purrer-project-1jpg.jpg');
+  background-size: cover;
+}
+
+.featured-projects > .project-2 {
+  background-color: hsl(10 40% 75% / 1);
+  width: 15vw;
+}
+
+.project-2 .project-img {
+  width: 100%;
+  height: 4rem;
+  background-image: url('/pexels-heinz-klier-project-2.jpg');
+  background-size: cover;
+}
+
+.featured-projects > .project-3 {
+  background-color: hsl(205 50% 60% / 1);
+  width: 10vw;
+}
+
+.project-3 .project-img {
+  width: 100%;
+  height: 4rem;
+  background-image: url('/pexels-makayla-asuncion-project-3.jpg');
+  background-size: cover;
+}
