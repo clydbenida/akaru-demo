@@ -1,4 +1,4 @@
-import {motion, useScroll, useSpring, useTransform} from "motion/react";
+import {motion, MotionValue, useScroll, useSpring, useTransform} from "motion/react";
 import useGlobalSpring from "../hooks/useGlobalSpring";
 
 interface FeaturedProjectItemProps {
@@ -8,25 +8,28 @@ interface FeaturedProjectItemProps {
   widthRange: string[];
   topOffsetRange: string[];
   backgroundColor: string;
+  scrollProgress: MotionValue;
+}
+
+interface FeaturedProjectsProps {
+  scrollProgress: MotionValue;
 }
 
 function FeaturedProjectItem(props: FeaturedProjectItemProps) {
-  const { scrollYProgress } = useScroll();
-
   const imgRawHeight = useTransform(
-    scrollYProgress, 
+    props.scrollProgress, 
     props.scrollOffsetRange, 
     props.heightRange,
   );
 
   const containerRawWidth = useTransform(
-    scrollYProgress, 
+    props.scrollProgress, 
     props.scrollOffsetRange, 
     props.widthRange
   );
 
   const topRawOffset = useTransform(
-    scrollYProgress,
+    props.scrollProgress,
     props.scrollOffsetRange,
     props.topOffsetRange,
   )
@@ -67,30 +70,33 @@ function FeaturedProjectItem(props: FeaturedProjectItemProps) {
 
 }
 
-function FeaturedProjects() {
+function FeaturedProjects(props: FeaturedProjectsProps) {
   return (
     <div className="featured-projects">
       <FeaturedProjectItem
+        scrollProgress={props.scrollProgress}
         topOffsetRange={['200px', '50px']}
         imageSrc="/pexels-eva-purrer-project-1jpg.jpg"
-        heightRange={["300px", "500px"]}
+        heightRange={["300px", "600px"]}
         widthRange={["25vw", "60vw"]}
-        scrollOffsetRange={[0, 0.3]}
+        scrollOffsetRange={[0, 0.325]}
         backgroundColor="hsl(150 40% 75% / 1)"
       />
       <FeaturedProjectItem
+        scrollProgress={props.scrollProgress}
         topOffsetRange={['150px', '50px']}
         imageSrc="/pexels-heinz-klier-project-2.jpg"
-        heightRange={["220px", "500px"]}
+        heightRange={["220px", "600px"]}
         widthRange={["15vw", "60vw"]}
-        scrollOffsetRange={[0.1, 0.7]}
+        scrollOffsetRange={[0.1, 0.6]}
         backgroundColor="hsl(10 40% 75% / 1)"
 
       />
       <FeaturedProjectItem
+        scrollProgress={props.scrollProgress}
         topOffsetRange={['100px', '50px']}
         imageSrc="/pexels-makayla-asuncion-project-3.jpg"
-        heightRange={["150px", "500px"]}
+        heightRange={["150px", "600px"]}
         widthRange={["10vw", "60vw"]}
         scrollOffsetRange={[0.2, 0.9]}
         backgroundColor="hsl(205 40% 75% / 1)"

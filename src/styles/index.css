@@ -1,13 +1,15 @@
 .sticky-container {
+  height: 300vh;
+}
+
+.sticky-container-inner {
   top: 0;
   position: sticky;
   display: flex;
-  overflow-x: visible;
-  overflow-y: visible;
 }
 
 .hero-content {
-  width: 50vw;
+  min-width: 50vw;
   padding: 2rem;
   height: 100vh;
   border: 1px solid red;
