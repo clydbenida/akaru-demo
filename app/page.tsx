@@ -2,8 +2,8 @@
 
 import { Geo } from "next/font/google";
 import "@styles/index.css"
-import { useEffect, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import FeaturedProjects from "@/src/components/FeaturedProjects";
 
 const geo = Geo({
   weight: '400',
@@ -11,66 +11,6 @@ const geo = Geo({
 
 export default function Home() {
   const { scrollY, scrollYProgress } = useScroll()
-
-  const img1RawHeight = useTransform(
-    scrollYProgress, 
-    [0, 0.3], 
-    ["300px", "350px"],
-  );
-
-  const img1Height = useSpring(img1RawHeight, {
-    stiffness: 120, // how "tight" the spring is
-    damping: 20,    // how much it resists oscillation
-    mass: 0.5,      // how heavy it feels
-  });
-
-
-  const img2Height = useTransform(
-    scrollYProgress, 
-    [0.2, 0.4], 
-    ["200px", "350px"],
-  );
-  const img3Height = useTransform(
-    scrollYProgress, 
-    [0.3, 0.5], 
-    ["100px", "350px"],
-  );
-
-  const project1RawWidth = useTransform(
-    scrollYProgress, 
-    [0, 0.3], 
-    ["25vw", "45vw"]
-  );
-
-  const project1Width = useSpring(project1RawWidth, {
-    stiffness: 120,
-    damping: 20,
-    mass: 0.5,
-  });
-
-  const project2RawWidth = useTransform(
-    scrollYProgress, 
-    [0, 0.5], 
-    ["15vw", "45vw"]
-  );
-
-  const project2Width = useSpring(project2RawWidth, {
-    stiffness: 120,
-    damping: 20,
-    mass: 0.5,
-  });
-
-  const project3RawWidth = useTransform(
-    scrollYProgress, 
-    [0, 0.7], 
-    ["10vw", "45vw"]
-  );
-
-  const project3Width = useSpring(project3RawWidth, {
-    stiffness: 120,
-    damping: 20,
-    mass: 0.5,
-  });
 
   const heroOffset = useTransform(
     scrollYProgress, 
@@ -113,52 +53,7 @@ export default function Home() {
         </motion.div>
 
         {/* Featured projects */}
-        <div className="featured-projects">
-          <motion.div
-            className="project-1"
-            style={{
-              width: project1Width,
-            }}
-          >
-            <div className="project-img-container">
-              <motion.div
-                className="project-img"
-                style={{
-                  height: img1Height,
-                  transition: 'ease-in'
-                }}
-              />
-            </div>
-          </motion.div>
-          <motion.div 
-            className="project-2"
-            style={{
-              width: project2Width
-            }}
-          >
-            <motion.div
-              className="project-img"
-              style={{
-                height: img2Height,
-                transition: 'ease-in'
-              }}
-            />
-          </motion.div>
-          <motion.div 
-            className="project-3"
-            style={{
-              width: project3Width
-            }}
-          >
-            <motion.div
-              className="project-img"
-              style={{
-                height: img3Height,
-                transition: 'ease-in'
-              }}
-            />
-          </motion.div>
-        </div>
+        <FeaturedProjects />
       </motion.div>
       <footer className="main-footer">
         <div>
